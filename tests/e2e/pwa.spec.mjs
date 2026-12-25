@@ -32,7 +32,7 @@ const CURRENT_URLS = {
 assert.match(CURRENT_URLS.app || '', /^\.\/assets\/app-[\w-]+\.js$/)
 assert.match(CURRENT_URLS.css || '', /^\.\/assets\/app-[\w-]+\.css$/)
 const REQUIRED_SHELL = ['./', ...[...currentFiles.keys()]
-  .filter(path => path !== '/' && path !== '/sw.js' && path !== '/_headers').map(path => '.' + path)]
+  .filter(path => path !== '/' && path !== '/sw.js' && path !== '/_headers' && path !== '/og.png').map(path => '.' + path)]
 assert.ok(REQUIRED_SHELL.includes('./licenses.md'))
 for (const entry of REQUIRED_SHELL) assert.ok(workerSource.includes(JSON.stringify(entry)), 'worker precache missing ' + entry)
 

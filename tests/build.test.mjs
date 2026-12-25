@@ -31,7 +31,7 @@ test('the production artifact is a closed allowlist without test controls or sou
     'assets/backgrounds/final-atlas.webp', 'assets/backgrounds/garden-walk.webp',
     'assets/backgrounds/region-atlas.webp', 'assets/sprites/courier-sheet.webp',
     'assets/sprites/final-sheet.webp', 'assets/sprites/region-sheet.webp', 'assets/sprites/world-sheet.webp',
-    'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'manifest.json',
+    'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'manifest.json', 'og.png',
     'index.html', 'licenses.md', 'sw.js', 'version.js', 'version.json', '_headers',
   ]
   const generated = shipped.filter(path => /^assets\/app-[\w-]+\.(?:js|css)$/.test(path))
@@ -40,7 +40,8 @@ test('the production artifact is a closed allowlist without test controls or sou
   assert.deepEqual(shipped, [...staticFiles, ...generated].sort())
   let bytes = 0
   for (const file of shipped) {
-    bytes += (await stat(join('build', file))).size
+    // the link preview card is fetched by unfurlers, never by a player, so it is not app weight
+    if (file !== 'og.png') bytes += (await stat(join('build', file))).size
     if (file.endsWith('.js')) {
       const source = await read(join('build', file))
       assert.doesNotMatch(source, /__jumpit(?:Emit|Inputs|Harness)|__jumpitRemount|tests\/harness|__PRECACHE_ASSETS__/)
@@ -67,7 +68,7 @@ test('one source identity binds the page, bundle, worker and legacy version prob
   assert.match(probe, /export const VERSION = /)
   const exported = await import('data:text/javascript;base64,' + Buffer.from(probe).toString('base64'))
   assert.equal(exported.VERSION, identity.version)
-  assert.deepEqual(shell, ['./', ...shipped.filter(path => !['sw.js', '_headers'].includes(path)).map(path => './' + path)])
+  assert.deepEqual(shell, ['./', ...shipped.filter(path => !['sw.js', '_headers', 'og.png'].includes(path)).map(path => './' + path)])
 })
 
 test('the installed runtime licence and original app manifest ship offline', async () => {

@@ -5,8 +5,9 @@ import { createHash } from 'node:crypto'
 import { releaseIdentity } from './version.mjs'
 
 // Source PNGs and their provenance stay in the repo, never in the installed app.
+// og.png is the link preview card: it ships for unfurlers, never into the offline shell.
 const STATIC_FILES = [
-  '_headers', 'manifest.json', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png',
+  '_headers', 'manifest.json', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'og.png',
   'assets/backgrounds/garden-walk.webp', 'assets/backgrounds/region-atlas.webp',
   'assets/backgrounds/final-atlas.webp', 'assets/sprites/courier-sheet.webp',
   'assets/sprites/world-sheet.webp', 'assets/sprites/region-sheet.webp', 'assets/sprites/final-sheet.webp',
@@ -38,7 +39,7 @@ await build()
 await writeFile('build/version.json', JSON.stringify({ ...identity, build: id }))
 // The shipped v1.5-v1.9 updaters still probe this module to leave their old shell.
 await writeFile('build/version.js', '/* Bundled dependency licenses: ./licenses.md */\nexport const VERSION = ' + JSON.stringify(identity.version) + '\n')
-const assets = ['./', ...(await files('build')).filter(file => !file.endsWith('/sw.js') && !file.endsWith('/_headers'))
+const assets = ['./', ...(await files('build')).filter(file => !file.endsWith('/sw.js') && !file.endsWith('/_headers') && file !== 'build/og.png')
   .map(file => './' + file.slice('build/'.length))]
 const worker = await readFile('build/sw.js', 'utf8')
 const marker = /(["'`])__PRECACHE_ASSETS__\1/g

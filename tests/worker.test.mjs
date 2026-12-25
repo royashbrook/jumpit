@@ -22,7 +22,7 @@ async function builtPaths(directory = build, prefix = '') {
   return paths.flat().sort()
 }
 
-const requiredShell = ['./', ...(await builtPaths()).filter(path => !['sw.js', '_headers'].includes(path)).map(path => `./${path}`)]
+const requiredShell = ['./', ...(await builtPaths()).filter(path => !['sw.js', '_headers', 'og.png'].includes(path)).map(path => `./${path}`)]
 const gitBlobId = bytes => createHash('sha1').update(`blob ${bytes.length}\0`).update(bytes).digest('hex')
 const request = (path = './', mode = 'navigate', method = 'GET') => ({ url: new URL(path, scope).href, mode, method })
 
