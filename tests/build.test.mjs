@@ -33,6 +33,7 @@ test('the production artifact is a closed allowlist without test controls or sou
     'assets/sprites/final-sheet.webp', 'assets/sprites/region-sheet.webp', 'assets/sprites/world-sheet.webp',
     'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'manifest.json', 'og.png',
     'index.html', 'licenses.md', 'sw.js', 'version.js', 'version.json', '_headers',
+    'transfer.html', 'transfer.css', 'transfer.js',
   ]
   const generated = shipped.filter(path => /^assets\/app-[\w-]+\.(?:js|css)$/.test(path))
   assert.equal(generated.filter(path => path.endsWith('.js')).length, 1)

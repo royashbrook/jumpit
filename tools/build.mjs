@@ -7,6 +7,7 @@ import { releaseIdentity } from './version.mjs'
 // Source PNGs and their provenance stay in the repo, never in the installed app.
 // og.png is the link preview card: it ships for unfurlers, never into the offline shell.
 const STATIC_FILES = [
+  'transfer.html', 'transfer.css', 'transfer.js',
   '_headers', 'manifest.json', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'og.png',
   'assets/backgrounds/garden-walk.webp', 'assets/backgrounds/region-atlas.webp',
   'assets/backgrounds/final-atlas.webp', 'assets/sprites/courier-sheet.webp',
@@ -36,6 +37,8 @@ for (const file of STATIC_FILES) {
   await cp(file, '.build-public/' + file)
 }
 await build()
+const transfer = await readFile('build/transfer.js', 'utf8')
+await writeFile('build/transfer.js', '/* Bundled dependency licenses: ./licenses.md */\n' + transfer)
 await writeFile('build/version.json', JSON.stringify({ ...identity, build: id }))
 // The shipped v1.5-v1.9 updaters still probe this module to leave their old shell.
 await writeFile('build/version.js', '/* Bundled dependency licenses: ./licenses.md */\nexport const VERSION = ' + JSON.stringify(identity.version) + '\n')
