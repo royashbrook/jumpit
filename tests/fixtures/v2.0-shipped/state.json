@@ -123,14 +123,14 @@
       "sha256": "ffd2bc20fdbad5ccab53f82070b285c1e34d41f91c96144ebe45516bb19384d2",
       "bytes": 569472,
       "sourceBlob": "5b8a5b72c68dd6e382c8ed637784bd6b2cf035c5",
-      "shared": true
+      "shared": false
     },
     {
       "file": "icon-maskable-512.png",
       "sha256": "ffd2bc20fdbad5ccab53f82070b285c1e34d41f91c96144ebe45516bb19384d2",
       "bytes": 569472,
       "sourceBlob": "5b8a5b72c68dd6e382c8ed637784bd6b2cf035c5",
-      "shared": true
+      "shared": false
     },
     {
       "file": "index.html",
