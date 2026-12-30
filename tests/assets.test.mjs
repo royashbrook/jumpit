@@ -98,9 +98,10 @@ test('generated and derived art has a closed, hash-verified provenance manifest'
         assert.equal(asset.transform, expected, asset.file)
       } else if (/^icon-\d+\.png$/.test(asset.file)) {
         const size = asset.dimensions.split('x')[0]
-        assert.equal(asset.transform, `sips -z ${size} ${size} ${asset.derivedFrom} --out ${asset.file}`)
+        const compression = size === '512' ? '; lossless sharp 0.35.5 png({compressionLevel:9,adaptiveFiltering:true})' : ''
+        assert.equal(asset.transform, `sips -z ${size} ${size} ${asset.derivedFrom} --out ${asset.file}${compression}`)
       } else if (asset.file === 'icon-maskable-512.png') {
-        assert.equal(asset.transform, `sips -z 512 512 ${asset.derivedFrom} --out icon-maskable-512.png`)
+        assert.equal(asset.transform, `sips -z 512 512 ${asset.derivedFrom} --out icon-maskable-512.png; lossless sharp 0.35.5 png({compressionLevel:9,adaptiveFiltering:true})`)
       }
     }
     if (asset.source.includes('style reference')) {

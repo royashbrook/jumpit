@@ -42,10 +42,10 @@
       "kind": "derived-brand-icon",
       "source": "Deterministic sips-316 resizing of the project-original icon master",
       "derivedFrom": "assets/source/icon-master.png",
-      "transform": "sips -z 512 512 assets/source/icon-master.png --out icon-512.png",
+      "transform": "sips -z 512 512 assets/source/icon-master.png --out icon-512.png; lossless sharp 0.35.5 png({compressionLevel:9,adaptiveFiltering:true})",
       "prompt": "Large PWA launcher derivative of the original moss-cloaked courier and lantern icon, without new or borrowed imagery.",
       "license": "project-original",
-      "sha256": "ffd2bc20fdbad5ccab53f82070b285c1e34d41f91c96144ebe45516bb19384d2"
+      "sha256": "dc954f602dbe505d833f1276e03f48cbfde74e7ab9a8a77b0adaaa6bea09edf7"
     },
     {
       "id": "jumpit-icon-maskable-512",
@@ -54,10 +54,10 @@
       "kind": "derived-maskable-brand-icon",
       "source": "Deterministic sips-316 resizing of the project-original icon master",
       "derivedFrom": "assets/source/icon-master.png",
-      "transform": "sips -z 512 512 assets/source/icon-master.png --out icon-maskable-512.png",
+      "transform": "sips -z 512 512 assets/source/icon-master.png --out icon-maskable-512.png; lossless sharp 0.35.5 png({compressionLevel:9,adaptiveFiltering:true})",
       "prompt": "Maskable PWA declaration of the original large courier and lantern launcher icon, without new or borrowed imagery.",
       "license": "project-original",
-      "sha256": "ffd2bc20fdbad5ccab53f82070b285c1e34d41f91c96144ebe45516bb19384d2"
+      "sha256": "dc954f602dbe505d833f1276e03f48cbfde74e7ab9a8a77b0adaaa6bea09edf7"
     },
     {
       "id": "courier-sprite-sheet",
