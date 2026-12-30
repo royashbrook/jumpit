@@ -7,6 +7,7 @@ import { releaseIdentity } from './version.mjs'
 // Source PNGs and their provenance stay in the repo, never in the installed app.
 // og.png is the link preview card: it ships for unfurlers, never into the offline shell.
 const STATIC_FILES = [
+  'transfer.html', 'transfer.css', 'transfer.js',
   '_headers', 'manifest.json', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'og.png',
   'assets/backgrounds/garden-walk.webp', 'assets/backgrounds/region-atlas.webp',
   'assets/backgrounds/final-atlas.webp', 'assets/sprites/courier-sheet.webp',

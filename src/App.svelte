@@ -618,6 +618,7 @@
 </dialog>
 <dialog id="howto" bind:this={howto}><h2>{howtoContent.title}</h2><ol>{#each howtoContent.steps as step}<li>{step}</li>{/each}</ol><p class="small">{howtoContent.copy}</p><button id="howto-close" class="big" onclick={() => howto.close()}>GOT IT</button></dialog>
 <dialog id="about" bind:this={about}>
+  <button type="button" id="game-files" class="big secondary" onclick={() => location.replace('/transfer.html')}>Save / load files</button>
   <h2>About Jumpit</h2><p class="about-body">Jumpit is an original storybook platform game about a small courier carrying light through a living garden.</p><p class="about-ethos">no ads, no lives, no timers, nothing to buy, no accounts, no cookies, nothing sold or shared.</p>
   <p class="maker-mark">made with <svg aria-hidden="true" class="mark-heart" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><span class="sr">love</span> by
     <a href="https://royashbrook.com" target="_blank" rel="noreferrer">roy</a> + <a href="https://royashbrook.com/agents" target="_blank" rel="noreferrer">ai</a><span aria-hidden="true" class="mark-dot">·</span><a href="https://github.com/sponsors/royashbrook" target="_blank" rel="noreferrer" class="mark-sponsor">sponsor me</a>
